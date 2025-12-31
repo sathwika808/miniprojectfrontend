@@ -57,3 +57,19 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Deployment / runtime environment
+
+- This project supports a runtime-configurable API base URL via `public/env.js`.
+- Edit `public/env.js` on your server (or generate it during CI) to set `window.__env.API_BASE` to your deployed API (for example `https://api.example.com`).
+- If you deploy to a static host, copy a customized `env.js` into the `dist/` folder alongside `index.html`.
+- For local development the code falls back to `http://localhost:5000` automatically.
+
+Example `public/env.js` snippet:
+
+```js
+(function (window) {
+	window.__env = window.__env || {};
+	window.__env.API_BASE = 'https://api.example.com';
+})(this);
+```
